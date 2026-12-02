@@ -111,6 +111,7 @@ export default function PlaceDetails({
                             )}
                             <Link
                                 href={`tel:${phoneNumber.number}`}
+                                data-place-contact="phone"
                                 className="text-brand-blue hover:text-brand-blue-hover hover:underline"
                                 dir="ltr"
                             >
@@ -169,6 +170,7 @@ export default function PlaceDetails({
                                 <dt className="font-bold text-black/90 text-sm">{dict.website}: </dt>
                                 <Link
                                     href={website}
+                                    data-place-contact="website"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="text-brand-blue hover:text-brand-blue-hover hover:underline truncate block"
@@ -185,6 +187,7 @@ export default function PlaceDetails({
                             {bookingLink && (
                                 <Link
                                     href={bookingLink}
+                                    data-place-contact="booking"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="flex gap-2 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white w-full py-2.5 rounded-md items-center justify-center font-semibold transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
@@ -197,6 +200,7 @@ export default function PlaceDetails({
                             {wazeLink && (
                                 <Link
                                     href={wazeLink}
+                                    data-place-contact="waze"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="flex gap-2 bg-[#10a4ef] hover:bg-[#139dec] text-white w-full py-2.5 rounded-md items-center justify-center font-semibold transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
@@ -260,6 +264,7 @@ export default function PlaceDetails({
                                 <Link
                                     href={website}
                                     target="_blank"
+                                    data-place-contact="website"
                                     rel="noopener noreferrer"
                                     className="text-brand-blue hover:text-brand-blue-hover hover:underline truncate block"
                                 >
@@ -275,6 +280,7 @@ export default function PlaceDetails({
                             {bookingLink && (
                                 <Link
                                     href={bookingLink}
+                                    data-place-contact="booking"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="flex gap-2 bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-600 hover:to-orange-700 text-white w-full py-2.5 rounded-md items-center justify-center font-semibold transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"
@@ -287,6 +293,7 @@ export default function PlaceDetails({
                             {wazeLink && (
                                 <Link
                                     href={wazeLink}
+                                    data-place-contact="waze"
                                     target="_blank"
                                     rel="noopener noreferrer"
                                     className="flex gap-2 bg-[#33CCFF] hover:bg-[#00B2FF] text-white w-full py-2.5 rounded-md items-center justify-center font-semibold transition-all duration-300 shadow-md hover:shadow-lg transform hover:-translate-y-0.5"

@@ -14,6 +14,7 @@ export default function StayWhatsAppButton({ category, whatsapp, label }: StayWh
   return (
     <a
       href={href}
+      data-place-contact="whatsapp"
       target="_blank"
       rel="noopener noreferrer"
       className="flex min-h-[44px] w-full items-center justify-center gap-2 rounded-md bg-emerald-700 px-3 py-2.5 text-center text-sm font-semibold leading-relaxed text-white shadow-md transition-colors hover:bg-emerald-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-700 motion-reduce:transition-none"

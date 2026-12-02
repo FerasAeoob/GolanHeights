@@ -2,12 +2,14 @@
 
 import { usePathname, useSearchParams } from 'next/navigation'
 import { usePostHog } from 'posthog-js/react'
-import { useEffect } from 'react'
+import { useEffect, useRef } from 'react'
+import { createVisitGate, shouldCapturePageVisit } from '@/lib/analytics-tracking'
 
 export function PostHogPageView() {
   const pathname = usePathname()
   const searchParams = useSearchParams()
   const posthog = usePostHog()
+  const visit = useRef(createVisitGate())
 
   useEffect(() => {
     if (pathname && posthog) {
@@ -16,7 +18,7 @@ export function PostHogPageView() {
       if (search) {
         url += `?${search}`
       }
-      posthog.capture('$pageview', { $current_url: url })
+      if (shouldCapturePageVisit(visit.current, url)) posthog.capture('$pageview', { $current_url: url })
     }
   }, [pathname, searchParams, posthog])
 

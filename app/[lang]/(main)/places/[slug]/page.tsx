@@ -13,6 +13,7 @@ import type { Metadata } from "next";
 import SetLocalizedSlugs from "@/components/SetLocalizedSlugs";
 import BackToExplore from "@/components/places/BackToExplore";
 import PlaceTags from "@/components/places/PlaceTags";
+import PlaceAnalytics from "@/components/places/PlaceAnalytics";
 import { getLocalizedPathname } from "@/utils/navigation";
 
 interface PageProps {
@@ -113,6 +114,7 @@ export default async function PlacePage({ params }: PageProps) {
     }));
 
     return (
+        <PlaceAnalytics placeId={place._id.toString()} locale={lang} category={place.category} enabled={currentUser?.role !== "admin"}>
         <div className=" pt-20 pb-16 md:pb-24 flex flex-col w-dvw items-center px-3">
             <div className="flex h-20 w-full max-w-[1200px] items-center ">
 
@@ -207,5 +209,6 @@ export default async function PlacePage({ params }: PageProps) {
 
             </div >
         </div >
+        </PlaceAnalytics>
     );
 }
