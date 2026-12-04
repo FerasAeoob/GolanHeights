@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState, useRef } from "react";
 import { useRouter } from "next/navigation";
-import Image from "next/image";
+import Image from "@/components/AppImage";
 import { X, MapPin, Sparkles } from "lucide-react";
 import { listenForFirstMeaningfulInteraction } from "@/lib/first-meaningful-interaction";
 
@@ -294,7 +294,7 @@ export default function WeeklyPartnerPopup({
               src={imageUrl}
               alt={`${placeName} Promotional Image`}
               fill
-              sizes="(max-width: 768px) 100vw, 520px"
+              sizes="(min-width: 640px) 518px, calc(100vw - 50px)"
               quality={60}
               loading="eager"
               fetchPriority="high"

@@ -66,6 +66,7 @@ export default async function FavoritesPage({
                 dict={dict}
                 currentUserId={currentUser._id?.toString()}
                 initialIsFavorite={true}
+                imageSizes="(min-width: 1400px) 324px, (min-width: 1280px) calc(25vw - 26px), (min-width: 1024px) calc(33.333vw - 26.667px), (min-width: 640px) calc(50vw - 28px), calc(100vw - 32px)"
               />
             </FavoriteCardLiveItem>
           ))}

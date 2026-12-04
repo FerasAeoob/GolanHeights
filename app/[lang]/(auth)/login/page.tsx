@@ -1,6 +1,6 @@
 import { getDictionary } from "@/lib/get-dictionary";
 import LoginForm from "@/components/auth/Login.Form";
-import Image from "next/image";
+import Image from "@/components/AppImage";
 
 
 // Public page, same HTML for all users per locale — safe to cache
@@ -22,6 +22,7 @@ export default async function LoginPage({
                     src="https://res.cloudinary.com/dsjzcazdi/image/upload/v1774787693/Whisk_6213f7945e718019a174712d62700d7bdr_ekqzne.webp"
                     alt="auth-bg"
                     fill
+                    sizes="100vw"
                     className="object-cover opacity-90"
                     priority
                 />

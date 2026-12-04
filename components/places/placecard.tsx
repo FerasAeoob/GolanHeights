@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/AppImage";
 import { MapPin, Star } from "lucide-react";
 import { IOpeningHoursDictionary } from "@/lib/types";
 import categories from "@/lib/categories";
@@ -18,6 +18,7 @@ interface PlaceCardProps {
     initialIsFavorite?: boolean;
     appearance?: "default" | "places";
     imageQuality?: 60 | 75;
+    imageSizes?: string;
 }
 
 export default function PlaceCard({
@@ -28,6 +29,7 @@ export default function PlaceCard({
     initialIsFavorite = false,
     appearance = "default",
     imageQuality,
+    imageSizes = "(min-width: 1280px) 33vw, (min-width: 768px) 50vw, 100vw",
 }: PlaceCardProps) {
     const isRTL = locale === 'ar' || locale === 'he';
     const isPlacesAppearance = appearance === "places";
@@ -64,10 +66,10 @@ export default function PlaceCard({
 
                 <div className="absolute top-0 left-0 right-0 bottom-40 sm:bottom-35">
                     <Image
-                        src={mainImage?.url || "/placeholder.jpg"}
+                        src={mainImage?.url || "/images/place-placeholder.svg"}
                         alt={mainImage?.alt?.[locale] || place.title.en}
                         fill
-                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        sizes={imageSizes}
                         quality={imageQuality}
                         className={isPlacesAppearance
                             ? "object-cover transition-transform duration-500 ease-out group-hover:scale-105 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
