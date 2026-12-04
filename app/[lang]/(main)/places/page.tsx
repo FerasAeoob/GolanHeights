@@ -195,6 +195,7 @@ export default async function PlacesPage({
                                     locale={lang}
                                     dict={dict}
                                     appearance="places"
+                                    imageSizes="(min-width: 1280px) 370px, (min-width: 1200px) 566px, (min-width: 768px) calc(50vw - 34px), (min-width: 640px) calc(100vw - 48px), calc(100vw - 32px)"
                                     currentUserId={currentUser?._id?.toString()}
                                     initialIsFavorite={
                                         currentUser?.favorites?.some(

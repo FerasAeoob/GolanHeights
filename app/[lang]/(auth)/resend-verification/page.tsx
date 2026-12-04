@@ -1,6 +1,6 @@
 import { getDictionary } from "@/lib/get-dictionary";
 import ResendVerificationForm from "@/components/auth/ResendVerificationForm";
-import Image from "next/image";
+import Image from "@/components/AppImage";
 import { Suspense } from "react";
 
 export default async function ResendVerificationPage({
@@ -19,6 +19,7 @@ export default async function ResendVerificationPage({
                     src="https://res.cloudinary.com/dsjzcazdi/image/upload/v1774787693/Whisk_6213f7945e718019a174712d62700d7bdr_ekqzne.webp"
                     alt="auth-bg"
                     fill
+                    sizes="100vw"
                     className="object-cover opacity-90"
                     priority
                 />

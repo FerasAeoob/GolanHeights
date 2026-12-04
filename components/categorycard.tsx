@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/AppImage";
 import type { Category } from "@/lib/categories";
 import type { Locale } from "@/lib/get-dictionary";
 import { getLocalizedPathname } from "@/utils/navigation";
@@ -34,7 +34,7 @@ export default function CategoryCard({ category, lang, dict }: CategoryCardProps
                     src={category.image}
                     alt={title}
                     fill
-                    sizes="(max-width: 768px) 50vw, (max-width: 1200px) 33vw, 25vw"
+                    sizes="(min-width: 1400px) 448px, (min-width: 1024px) calc(33.333vw - 18.667px), calc(50vw - 22px)"
                     quality={55}
                     className="object-cover transition-transform duration-500 ease-out group-hover:scale-110 motion-reduce:transition-none motion-reduce:group-hover:scale-100"
                 />
