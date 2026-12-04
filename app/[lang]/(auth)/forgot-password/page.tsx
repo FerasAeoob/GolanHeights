@@ -1,6 +1,6 @@
 import { getDictionary } from "@/lib/get-dictionary";
 import ForgotPasswordForm from "@/components/auth/ForgotPassword.Form";
-import Image from "next/image";
+import Image from "@/components/AppImage";
 
 export const revalidate = 3600; // 1 hour
 
@@ -20,6 +20,7 @@ export default async function ForgotPasswordPage({
                     src="https://res.cloudinary.com/dsjzcazdi/image/upload/v1774787693/Whisk_6213f7945e718019a174712d62700d7bdr_ekqzne.webp"
                     alt="auth-bg"
                     fill
+                    sizes="100vw"
                     className="object-cover opacity-90"
                     priority
                 />

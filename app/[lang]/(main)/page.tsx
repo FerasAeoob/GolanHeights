@@ -148,6 +148,7 @@ export default async function HomePage({ params }: { params: { lang: 'en' | 'ar'
                                         locale={lang}
                                         dict={dict}
                                         imageQuality={60}
+                                        imageSizes="(min-width: 1400px) 440px, (min-width: 1280px) calc(33.333vw - 26.667px), (min-width: 768px) calc(50vw - 28px), (min-width: 640px) calc(100vw - 24px), calc(100vw - 32px)"
                                         currentUserId={currentUser?._id?.toString()}
                                         initialIsFavorite={currentUser?.favorites?.some(f => f.toString() === place._id.toString()) ?? false}
                                     />

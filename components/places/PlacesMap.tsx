@@ -12,7 +12,7 @@ import {
 import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/AppImage";
 import { IPublicPlaceDTO } from "@/database/place.model";
 
 // Fix default Leaflet marker icons in Next.js

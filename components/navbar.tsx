@@ -1,6 +1,6 @@
 'use client';
 import Link from "next/link";
-import Image from "next/image";
+import Image from "@/components/AppImage";
 import { useCallback, useEffect, useRef, useState } from "react";
 import MobileDrawer from "@/components/layout/MobileDrawer";
 import LanguageSwitcher from "@/components/LanguageSwitcher";
@@ -127,12 +127,14 @@ export default function Navbar({ lang, dict, currentUser }: { lang: string; dict
                             alt="Golan Wiki logo"
                             width={40}
                             height={40}
+                            imageType="logo"
                             quality={85} />
                         {/* <span className="text-2xl font-bold font-outfit bg-[radial-gradient(circle,_#FFFDA3_40%,_#F7F57C_60%,_#F0ED59_100%)] bg-clip-text text-transparent hidden md:block">Golan Wiki</span> */}
                         <Image src="https://res.cloudinary.com/dsjzcazdi/image/upload/v1785519480/GOLAN_WIKI-01_1_2_jqc72a.png"
                             alt="Golan Wiki logo"
                             width={180}
                             height={180}
+                            imageType="logo"
                             quality={85}
                             className="hidden md:block" />
                     </Link>
