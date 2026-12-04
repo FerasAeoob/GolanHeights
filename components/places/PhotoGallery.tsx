@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import Image from 'next/image';
+import Image from '@/components/AppImage';
 
 export interface GalleryImage {
     url: string;
@@ -17,9 +17,9 @@ interface DesktopLayout {
     mainCellClassName: string;
 }
 
-const FULL_WIDTH_SIZES = '(min-width: 1200px) 1200px, (min-width: 1024px) calc(100vw - 24px), 100vw';
-const HALF_WIDTH_SIZES = '(min-width: 1200px) 594px, (min-width: 1024px) calc(50vw - 18px), 50vw';
-const QUARTER_WIDTH_SIZES = '(min-width: 1200px) 291px, (min-width: 1024px) calc(25vw - 15px), 25vw';
+const FULL_WIDTH_SIZES = '(min-width: 1224px) 1200px, calc(100vw - 24px)';
+const HALF_WIDTH_SIZES = '(min-width: 1224px) 594px, calc(50vw - 18px)';
+const QUARTER_WIDTH_SIZES = '(min-width: 1224px) 291px, calc(25vw - 15px)';
 const SCROLL_EDGE_THRESHOLD = 16;
 
 function getDesktopLayout(imageCount: number): DesktopLayout {
@@ -123,7 +123,7 @@ export default function PhotoGallery({ images }: PhotoGalleryProps) {
                         alt={images[0].alt}
                         fill
                         fetchPriority="high"
-                        sizes="(max-width: 768px) 88vw, 520px"
+                        sizes="calc(100vw - 24px)"
                         className="object-cover"
                     />
                 </div>
@@ -142,7 +142,7 @@ export default function PhotoGallery({ images }: PhotoGalleryProps) {
                                     alt={img.alt}
                                     fill
                                     fetchPriority={index === 0 ? 'high' : undefined}
-                                    sizes="(min-width: 768px) 50vw, 100vw"
+                                    sizes="(min-width: 768px) calc(50vw - 18px), calc(100vw - 24px)"
                                     className="object-cover"
                                 />
                             </div>
@@ -182,7 +182,7 @@ export default function PhotoGallery({ images }: PhotoGalleryProps) {
                                         alt={img.alt}
                                         fill
                                         fetchPriority={index === 0 ? 'high' : undefined}
-                                        sizes="90vw"
+                                        sizes="min(86vw, 520px)"
                                         className="object-cover"
                                     />
                                 </div>
