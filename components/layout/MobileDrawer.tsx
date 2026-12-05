@@ -132,6 +132,7 @@ export default function MobileDrawer({ lang, dict, currentUser, onOpenChange }: 
 
             {/* Overlay */}
             <div
+                data-mobile-drawer-open={isOpen || undefined}
                 className={`fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] transition-opacity duration-300 ${isOpen ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
                     }`}
                 onClick={() => setOpen(false)}

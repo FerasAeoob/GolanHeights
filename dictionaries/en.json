@@ -317,6 +317,11 @@
         "history": "History",
         "guest": "Guest"
     },
+    "mobileNav": {
+        "label": "Mobile navigation",
+        "saved": "Saved",
+        "account": "Account"
+    },
     "profile": {
         "title": "My Profile",
         "editProfile": "Edit Profile",
