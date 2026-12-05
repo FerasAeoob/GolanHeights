@@ -121,7 +121,7 @@ export default async function PlacePage({ params }: PageProps) {
                 <BackToExplore
                     label={dict.backtoexplore ?? "Back to Explore"}
                     lang={lang}
-                    fallbackHref={lang === 'en' ? '/places' : `/${lang}/places`}
+                    href={lang === 'en' ? '/places' : `/${lang}/places`}
                 />
             </div>
             <div className="w-full max-w-[1200px] justify-center items-center  ">
