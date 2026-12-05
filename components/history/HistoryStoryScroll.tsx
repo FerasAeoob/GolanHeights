@@ -315,7 +315,7 @@ export default function HistoryStoryScroll({
         </div>
 
         {activeIndex < chapters.length - 1 && (
-          <div className="fixed bottom-6 left-1/2 z-40 -translate-x-1/2 xl:hidden">
+          <div className="fixed bottom-[calc(1.5rem+var(--mobile-bottom-nav-offset,0px))] left-1/2 z-40 -translate-x-1/2 xl:hidden">
             <div className="flex items-center gap-2 rounded-full border border-brand-yellow/20 bg-zinc-950/80 px-4 py-2.5 shadow-lg shadow-black/40 backdrop-blur-md transition-all duration-300">
               <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-brand-yellow">
                 {history.scrollPrompt}

@@ -317,6 +317,11 @@
         "history": "التاريخ",
         "guest": "ضيف"
     },
+    "mobileNav": {
+        "label": "تنقل الهاتف",
+        "saved": "المحفوظات",
+        "account": "الحساب"
+    },
     "profile": {
         "title": "ملفي الشخصي",
         "editProfile": "تعديل الملف الشخصي",

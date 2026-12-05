@@ -57,7 +57,7 @@ export default function ToastContainer() {
     }, [addToast]);
 
     return (
-        <div className="fixed inset-x-0 bottom-6 md:inset-x-auto md:end-8 md:bottom-8 z-[200] flex flex-col gap-3 items-center md:items-end pointer-events-none px-4 md:px-0">
+        <div className="fixed inset-x-0 bottom-[calc(1.5rem+var(--mobile-bottom-nav-offset,0px))] md:inset-x-auto md:end-8 md:bottom-8 z-[200] flex flex-col gap-3 items-center md:items-end pointer-events-none px-4 md:px-0">
             {toasts.map((toast) => (
                 <ToastItem key={toast.id} toast={toast} onDismiss={removeToast} />
             ))}

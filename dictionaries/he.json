@@ -317,6 +317,11 @@
         "guest": "אורח",
         "history": "היסטוריה"
     },
+    "mobileNav": {
+        "label": "ניווט נייד",
+        "saved": "שמורים",
+        "account": "חשבון"
+    },
     "profile": {
         "title": "הפרופיל שלי",
         "editProfile": "עריכת פרופיל",

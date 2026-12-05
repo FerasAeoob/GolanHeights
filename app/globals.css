@@ -35,6 +35,173 @@ body {
   -moz-osx-font-smoothing: grayscale;
 }
 
+.mobile-bottom-nav {
+  display: none;
+}
+
+@property --mobile-bottom-nav-active-index {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@property --mobile-bottom-nav-crest-retract {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@media (width < 48rem) {
+  :root:has(.mobile-bottom-nav) {
+    /* Keep the bar geometry independent of each locale's root font size. */
+    --mobile-bottom-nav-height: 64px;
+    --mobile-bottom-nav-rise: 28px;
+    /* Shared clearance for the footer, floating controls, and future place actions. */
+    --mobile-bottom-nav-offset: calc(
+      var(--mobile-bottom-nav-height) + var(--mobile-bottom-nav-rise) + env(safe-area-inset-bottom, 0px)
+    );
+    scroll-padding-bottom: var(--mobile-bottom-nav-offset);
+  }
+
+  .mobile-bottom-nav-shell:has(> .mobile-bottom-nav) {
+    padding-block-end: var(--mobile-bottom-nav-offset);
+  }
+
+  .mobile-bottom-nav {
+    --mobile-bottom-nav-start: max(4px, env(safe-area-inset-left, 0px));
+    --mobile-bottom-nav-end: max(4px, env(safe-area-inset-right, 0px));
+    --mobile-bottom-nav-ease: cubic-bezier(0.22, 0.72, 0.26, 1);
+    position: fixed;
+    z-index: 30;
+    inset: auto 0 0;
+    container-type: inline-size;
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    min-block-size: calc(var(--mobile-bottom-nav-height) + env(safe-area-inset-bottom, 0px));
+    padding-inline: var(--mobile-bottom-nav-start) var(--mobile-bottom-nav-end);
+    padding-block-end: env(safe-area-inset-bottom, 0px);
+  }
+
+  .mobile-bottom-nav-surface {
+    --tab-width: calc(100cqw / var(--mobile-bottom-nav-tab-count));
+    --crest-width: min(var(--tab-width), 112px);
+    --crest-left: calc(
+      var(--mobile-bottom-nav-start) + (var(--mobile-bottom-nav-active-index) + 0.5) * var(--tab-width) -
+      var(--crest-width) / 2
+    );
+    /* The base and crest mask one layer, so their overlap gets tinted and blurred once. */
+    --surface-mask:
+      linear-gradient(#000, #000) left bottom / 100% calc(100% - var(--mobile-bottom-nav-rise)) no-repeat,
+      url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 112 36' preserveAspectRatio='none'%3E%3Cpath d='M0 28 C18 28 24 24 32 13 C39 3 46 1 56 1 C66 1 73 3 80 13 C88 24 94 28 112 28 V36 H0 Z'/%3E%3C/svg%3E")
+      var(--crest-left) var(--mobile-bottom-nav-crest-retract, 0px) / var(--crest-width) 36px no-repeat;
+    position: absolute;
+    inset: calc(-1 * var(--mobile-bottom-nav-rise)) 0 0;
+    pointer-events: none;
+    background-color: var(--background);
+    -webkit-mask: var(--surface-mask);
+    mask: var(--surface-mask);
+    transition: mask-position 280ms var(--mobile-bottom-nav-ease);
+  }
+
+  @supports ((backdrop-filter: blur(18px)) or (-webkit-backdrop-filter: blur(18px))) {
+    .mobile-bottom-nav-surface {
+      background-color: rgb(255 255 255 / 0.88);
+      -webkit-backdrop-filter: blur(18px);
+      backdrop-filter: blur(18px);
+    }
+  }
+
+  @supports (transition-behavior: allow-discrete) {
+    /* Animate the tab index instead of pixel positions that also change on resize. */
+    .mobile-bottom-nav {
+      transition:
+        --mobile-bottom-nav-active-index 280ms var(--mobile-bottom-nav-ease),
+        --mobile-bottom-nav-crest-retract 280ms var(--mobile-bottom-nav-ease);
+    }
+
+    .mobile-bottom-nav-surface {
+      transition: none;
+    }
+  }
+
+  .mobile-bottom-nav:not([data-active-tab]) {
+    --mobile-bottom-nav-crest-retract: var(--mobile-bottom-nav-rise);
+  }
+
+  .mobile-bottom-nav[data-keyboard-open],
+  body:has([data-mobile-drawer-open], [aria-modal="true"][aria-hidden="false"], dialog[open]:modal) .mobile-bottom-nav {
+    visibility: hidden;
+  }
+
+  .mobile-bottom-nav-link {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-block-size: 44px;
+    color: var(--color-slate-600);
+    text-align: center;
+    transition: color 150ms ease-out;
+  }
+
+  .mobile-bottom-nav-link:focus-visible {
+    border-radius: 0.75rem;
+    outline: 2px solid var(--brand-ink);
+    outline-offset: -4px;
+  }
+
+  .mobile-bottom-nav-icon {
+    display: grid;
+    place-items: center;
+    inline-size: 42px;
+    block-size: 42px;
+    border-radius: 50%;
+    transition: transform 160ms var(--mobile-bottom-nav-ease), background-color 120ms ease-out;
+  }
+
+  .mobile-bottom-nav-link[aria-current="page"] {
+    color: var(--brand-ink);
+  }
+
+  .mobile-bottom-nav-link[aria-current="page"] .mobile-bottom-nav-icon {
+    transform: translateY(-33px);
+    background-color: color-mix(in srgb, var(--brand-yellow) 24%, var(--background));
+    transition-duration: 220ms, 160ms;
+    transition-delay: 60ms, 80ms;
+  }
+
+  .mobile-bottom-nav-label {
+    position: absolute;
+    inset: 28px 0 auto;
+    padding-inline: 2px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    line-height: 1.1;
+    overflow-wrap: anywhere;
+    pointer-events: none;
+    opacity: 0;
+    transform: translateY(4px);
+    transition: opacity 90ms ease-out, transform 120ms ease-out;
+  }
+
+  .mobile-bottom-nav-link[aria-current="page"] .mobile-bottom-nav-label {
+    opacity: 1;
+    transform: translateY(0);
+    transition-duration: 160ms, 180ms;
+    transition-delay: 100ms;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .mobile-bottom-nav,
+    .mobile-bottom-nav-surface,
+    .mobile-bottom-nav-link,
+    .mobile-bottom-nav-link .mobile-bottom-nav-icon,
+    .mobile-bottom-nav-link .mobile-bottom-nav-label {
+      transition: none;
+    }
+  }
+}
+
 /* ─── Reveal Animation System ──────────────────────────────────── */
 
 .reveal-motion {
