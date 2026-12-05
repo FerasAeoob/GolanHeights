@@ -26,5 +26,6 @@ export default function PlaceAnalytics({ children, enabled, ...place }: PlaceAna
         if (properties) posthog.capture("place_contact_clicked", properties);
     }
 
-    return <div className="contents" onClick={captureContact} onAuxClick={event => { if (event.button === 1) captureContact(event); }}>{children}</div>;
+    // Next.js needs a layout box on the page root to reset scroll on navigation.
+    return <div onClick={captureContact} onAuxClick={event => { if (event.button === 1) captureContact(event); }}>{children}</div>;
 }
